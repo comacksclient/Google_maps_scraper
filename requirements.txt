@@ -1,0 +1,12 @@
+# Google Maps Dental Clinic Scraper - Requirements
+# Install with: pip install -r requirements.txt
+
+# Core scraping
+playwright>=1.40.0
+
+# Data handling
+pandas>=2.0.0
+openpyxl>=3.1.0
+
+# Web UI
+streamlit>=1.30.0

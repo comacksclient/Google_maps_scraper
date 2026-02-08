@@ -1,0 +1,61 @@
+# ================================================
+# Google Maps Dental Clinic Scraper - Commands
+# ================================================
+
+# ---------------------------
+# 1. SETUP (Run once)
+# ---------------------------
+
+# Create virtual environment (optional but recommended)
+python -m venv venv
+source venv/bin/activate   # Mac/Linux
+# venv\Scripts\activate    # Windows
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Install Playwright browsers
+playwright install chromium
+
+
+# ---------------------------
+# 2. RUN STREAMLIT APP (Recommended)
+# ---------------------------
+
+# Start the web UI
+streamlit run app.py
+
+# Access at: http://localhost:8501
+
+
+# ---------------------------
+# 3. RUN CLI SCRAPER < not to use >> 
+# ---------------------------
+
+# Single search
+python scraper.py -s "Dental Clinic Jaipur" -t 100
+
+# Multiple searches from file
+python scraper.py -f queries.txt -t 100
+
+# View database stats
+python scraper.py --stats
+
+# Export all data to Excel
+python scraper.py --export-all
+
+# Fresh start (clear database)
+python scraper.py -s "Dental Clinic Delhi" -t 100 --fresh
+
+
+# ---------------------------
+# 4. USEFUL FLAGS
+# ---------------------------
+
+# -s, --search    : Search query
+# -t, --total     : Number of results (default: 120)
+# -f, --file      : File with multiple queries
+# --stats         : Show database statistics
+# --export-all    : Export all to Excel
+# --fresh         : Clear database and start fresh
+# --no-db         : Disable database deduplication
